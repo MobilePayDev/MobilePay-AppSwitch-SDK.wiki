@@ -1,0 +1,1 @@
+When the requested payment has been completed in MobilePay, a signed payment ticket is returned to the merchant app. The signed information contains the original merchant orderId and the MobilePay transactionid. The MobilePay SDK validates the signature and ensures that the orderId given to the MobilePay SDK by the merchant app matches the orderId received from MobilePay.
