@@ -1,0 +1,11 @@
+## MobilePay Wiki
+ * [Getting Started on iPhone](https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/wiki/Getting-Started-on-iPhone)
+ * [Getting started on Android](https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/wiki/Getting-started-on-Android)
+ * [Getting Started on Windows Phone](https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/wiki/Getting-Started-on-Windows-Phone)
+ * [Error Handling](https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/wiki/Error-handling)
+ * [Parameter Specification](https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/wiki/Parameter-Specification)
+ * [Security](https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/wiki/Security)
+ * [Supported OS versions](https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/wiki/Supported-OS-versions)
+ * [Known Errors](https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/wiki/Known-errors)
+ * [Cross-platform](https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/wiki/Cross-platform)
+ * [Payment Types](https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/wiki/Payment-Types)
