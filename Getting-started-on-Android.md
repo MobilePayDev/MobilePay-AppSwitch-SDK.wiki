@@ -1,9 +1,9 @@
 ### Android
 
-A sample app showcasing the use of the MobilePay SDK can be found [here](https://github.com/DanskeBank/MobilePay-AppSwitch-SDK/tree/master/src/examples/MobilePayFruitshop-Android).
+A sample app showcasing the use of the MobilePay SDK can be found [here](https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/tree/master/src/examples/MobilePayFruitshop-Android).
 
 #### 1. Add the SDK to your project
-Download the latest SDK and add the .jar to your libs folder. The SDK can be found [here](https://github.com/DanskeBank/MobilePay-AppSwitch-SDK/blob/master/sdk/Android).
+Download the latest SDK and add the .jar to your libs folder. The SDK can be found [here](https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/blob/master/sdk/Android).
 
 Make sure to include .jar files under dependencies in your _build.gradle_ file:
 
