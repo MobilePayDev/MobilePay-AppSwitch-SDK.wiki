@@ -15,13 +15,13 @@ Open your info.plist find "URL types" entry and add a "URL Identifier" entry wit
 
 Then add a "URL Schemes" Item with a name matching your app. In this example we use "fruitshop", and you should not add this to your production app - this is just an example! This is the part that enables opening your app from an url.
  
-![add urlscheme to info.plist](https://github.com/DanskeBank/MobilePay-AppSwitch-SDK/blob/master/doc/wiki/images/ios/xcode_add_url_scheme_to_info_plist.png)
+![add urlscheme to info.plist](https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/blob/master/doc/wiki/images/ios/xcode_add_url_scheme_to_info_plist.png)
 
 In this case you are now able to open a browser on your iPhone and type in "fruitshop://" and your app will open.
 
 As of Xcode 7 and iOS9 SDK you must also whitelist the MobilePay URL scheme for the SDK (your merchant app) in order for it to be able to open the MobilePay app.
 This must be added to your info.plist - see the below screenshot.
-![whitelist urlscheme in info.plist](https://github.com/DanskeBank/MobilePay-AppSwitch-SDK/blob/master/doc/wiki/images/ios/xcode_whitelist_urlschemes.png)
+![whitelist urlscheme in info.plist](https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/blob/master/doc/wiki/images/ios/xcode_whitelist_urlschemes.png)
 
 
 
@@ -54,11 +54,11 @@ The SDK is a static lib libMobilePayManager.a with a matching header file Mobile
 
 Add the lib to your target under "Build Phases" -> "Link Binary Libraries With Libraries"
 
-![link sdk with your project](https://github.com/DanskeBank/MobilePay-AppSwitch-SDK/blob/master/doc/wiki/images/ios/xcode_link_sdk_with_project.png)
+![link sdk with your project](https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/blob/master/doc/wiki/images/ios/xcode_link_sdk_with_project.png)
 
 Add MobilePayManager.h to your project
 
-![add header file](https://github.com/DanskeBank/MobilePay-AppSwitch-SDK/blob/master/doc/wiki/images/ios/xcode_add_headers.png)
+![add header file](https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/blob/master/doc/wiki/images/ios/xcode_add_headers.png)
 
 Open AppDelegate.m and setup the MobilePayManager
 ```objective-c
