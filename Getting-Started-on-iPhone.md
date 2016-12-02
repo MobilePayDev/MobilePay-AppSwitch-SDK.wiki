@@ -37,7 +37,7 @@ Create a Podfile with the following:
 platform :ios, '7.0'
 
 target 'Fruitshop' do
-pod 'MobilePay-AppSwitch-SDK', '>= 1.6.0'
+pod 'MobilePay-AppSwitch-SDK'
 end
 ```
 Run a 'pod install' in the folder where your Podfile is located.
