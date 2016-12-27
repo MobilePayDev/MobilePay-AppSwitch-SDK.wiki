@@ -91,5 +91,24 @@ Max 255 characters and it must be an HTTPS:// endpoint
 Payment payment = new Payment();
 
 // Set the callback URL
-payment.setServerCallbackUrl("https://example.com/appswitchstatus?TimeStamp=2015-08-27T15:36:42.939&OrderId=34666357&MerchantId=APPDK1175851001&TransactionId=1234567890&Amount=00001500&Currency=DKK&Country=DK&PaymentStatus=RES&ReturnCode=00&ReasonCode=00");
+payment.setServerCallbackUrl("https://example.com/appswitchstatus");
 ```
+
+Upon completion the status of the payment will be posted to the callbacl URL (using http POST).
+Here's an example of the posted variables:
+```
+TimeStamp:2016-11-30T12:42:02.536
+OrderId:2016-11-30 Duy 3
+MerchantId:APPDK8474110008
+TransactionId:1556046783
+Amount:00000001
+Currency:DKK
+Country:DK
+PaymentStatus:RES
+ReturnCode:00
+ReasonCode:00
+```
+
+For the value of ReturnCode and ReasonCode, please refer to this page:
+https://github.com/MobilePayDev/MobilePay-AppSwitch-API/tree/master/SOAP%20APIs/GetStatus 
+
