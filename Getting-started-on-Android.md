@@ -94,7 +94,7 @@ Payment payment = new Payment();
 payment.setServerCallbackUrl("https://example.com/appswitchstatus");
 ```
 
-Upon completion the status of the payment will be posted to the callbacl URL (using http POST).
+Upon completion the status of the payment will be posted to the callback URL (using http POST).
 Here's an example of the posted variables:
 ```
 TimeStamp:2016-11-30T12:42:02.536
