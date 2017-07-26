@@ -29,6 +29,9 @@ EasyCafe has started work on a Cordova plug-in, and is kindly sharing their work
 [Cordova AppSwitch MobilePay]( https://github.com/mrlund/cordova-mobilepay-appswitch)
 
 
+Copenmade worked on a bridge layer between and our MobilePay AppSwitch SDK 
+https://github.com/madsleejensen/react-native-mobilepay
+
 ### iOS
 See [iOS Plugins](http://cordova.apache.org/docs/en/latest/guide/platforms/ios/plugin.html).
 
