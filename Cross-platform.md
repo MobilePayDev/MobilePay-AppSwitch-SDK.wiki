@@ -31,7 +31,7 @@ EasyCafe has started work on a Cordova plug-in, and is kindly sharing their work
 # Copenmade
 
 Copenmade has open sourced the code that they used for their fasttrack app during Roskilde festival. It is a bridge layer between react-native and our MobilePay AppSwitch SDK. They are kindly sharing their work:
-[React Native]( https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/wiki/Cross-platform )
+[React Native]( https://github.com/madsleejensen/react-native-mobilepay )
 
 
 ### iOS
