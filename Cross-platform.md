@@ -28,8 +28,9 @@ Create a Plugin using the native libaries. See [Plugin Development Guide](http:/
 EasyCafe has started work on a Cordova plug-in, and is kindly sharing their work:
 [Cordova AppSwitch MobilePay]( https://github.com/mrlund/cordova-mobilepay-appswitch)
 
+# Copenmade
 
-Copenhade has open sourced the code that they used for their fasttrack app during Roskilde festival. It is a bridge layer between react-native and our MobilePay AppSwitch SDK. They are kindly sharing their work:
+Copenmade has open sourced the code that they used for their fasttrack app during Roskilde festival. It is a bridge layer between react-native and our MobilePay AppSwitch SDK. They are kindly sharing their work:
 [React Native]( https://github.com/MobilePayDev/MobilePay-AppSwitch-SDK/wiki/Cross-platform )
 
 
