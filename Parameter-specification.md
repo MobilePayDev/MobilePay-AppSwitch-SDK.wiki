@@ -3,7 +3,7 @@
 | Parameter Name      | Description                             |  
 | :------------------ | :-------------------------------------- |  
 | Merchant Id         | Text with a max length of 60 characters |  
-| Order Id            | Text with a min lengt of 4 characters and a max length of 50 characters |  
+| Order Id            | Text with a min length of 4 characters and a max length of 50 characters |  
 | Product price       | Decimal amount                          |  
 | Product name        | Obsolete                                |  
 | Receipt message     | Text with a max length of 66 characters |  
