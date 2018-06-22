@@ -77,38 +77,3 @@ public void onActivityResult(int requestCode, int resultCode, Intent data) {
   }
 }
 ```
-
-###Examples of customizing different properties/settings of the SDK
-    
-####Server Callback URL
-
-Set the optional Server Callback URL for server-to-server communication in order to receive instant feedback on current transaction. This enables merchants to react accordingly.
-
-Max 255 characters and it must be an HTTPS:// endpoint
-
-```java
-// Create a new payment object (as described in "3. Create your first payment")
-Payment payment = new Payment();
-
-// Set the callback URL
-payment.setServerCallbackUrl("https://example.com/appswitchstatus");
-```
-
-Upon completion the status of the payment will be posted to the callback URL (using http POST).
-Here's an example of the posted variables:
-```
-TimeStamp:2016-11-30T12:42:02.536
-OrderId:2016-11-30 Duy 3
-MerchantId:APPDK8474110008
-TransactionId:1556046783
-Amount:00000001
-Currency:DKK
-Country:DK
-PaymentStatus:RES
-ReturnCode:00
-ReasonCode:00
-```
-
-For the value of ReturnCode and ReasonCode, please refer to this page:
-https://github.com/MobilePayDev/MobilePay-AppSwitch-API/tree/master/SOAP%20APIs/GetStatus 
-
