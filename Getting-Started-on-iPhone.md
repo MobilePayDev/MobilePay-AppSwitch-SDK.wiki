@@ -4,8 +4,6 @@ The AppSwitch SDK supports three countries, which corresponds to respective vers
 
 MobilePay Denmark: **mobilepay://**  
 
-MobilePay Norway:  **mobilepayno://**  
-
 MobilePay Finland: **mobilepayfi://**  
 
 
@@ -220,30 +218,3 @@ This is just an example, but our recommendation is to set Return Seconds low.
 ```objective-c
 [[MobilePayManager sharedInstance]setReturnSeconds:2];
 ```
-####ServerCall Callback URL 
-Set the optional Server Callback URL for server-to-server communication in order to receive instant feedback on current transaction. This enables merchants to react accordingly.  
-
-Max 255 characters and it must be an HTTPS:// endpoint
-
-```objective-c
-[[MobilePayManager sharedInstance] setServerCallbackUrl:@"https://example.com/appswitchstatus"];
-```
-
-Upon completion the status of the payment will be posted to the callback URL (using http POST).
-Here's an example of the posted variables:
-```
-TimeStamp:2016-11-30T12:42:02.536
-OrderId:2016-11-30 Duy 3
-MerchantId:APPDK8474110008
-TransactionId:1556046783
-Amount:00000001
-Currency:DKK
-Country:DK
-PaymentStatus:RES
-ReturnCode:00
-ReasonCode:00
-```
-
-For the value of ReturnCode and ReasonCode, please refer to this page:
-https://github.com/MobilePayDev/MobilePay-AppSwitch-API/tree/master/SOAP%20APIs/GetStatus 
-
