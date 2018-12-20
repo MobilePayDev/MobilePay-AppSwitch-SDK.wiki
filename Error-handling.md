@@ -11,7 +11,7 @@ If the MobilePay payment flow fails an error code is returned to your App.
 | 6         | MobilePay timeout. The purchase took more than 5 minutes. |  
 | 7         | MobilePay amount limits exceeded. Open MobilePay 'Beløbsgrænser' to see your status. |  
 | 8         | Timeout set in merchant app exceeded.  |  
-| 9         | Invalid signature. This means that the payment is invalid - it has not been signed by Danske Bank. |
+| 9         | Invalid signature. This means that the payment is invalid - it has not been signed by MobilePay. |
 | 10        | MobilePay SDK version is outdated. |  
 | 11        | The given OrderId is already used. An OrderId has to be unique. |  
 | 12        | Error related to the MobilePay user. |  
