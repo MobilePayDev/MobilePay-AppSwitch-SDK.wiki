@@ -14,7 +14,7 @@ If the MobilePay payment flow fails an error code is returned to your App.
 | 9         | Invalid signature. This means that the payment is invalid - it has not been signed by Danske Bank. |
 | 10        | MobilePay SDK version is outdated. |  
 | 11        | The given OrderId is already used. An OrderId has to be unique. |  
-| 12        | The user was selected for fraud validation. |  
+| 12        | Error related to the MobilePay user. |  
 
 These error codes are valid for version 1.6.2, and higher, of the SDK.
 
