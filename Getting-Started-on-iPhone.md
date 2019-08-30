@@ -1,6 +1,6 @@
 ### iPhone
 
-The AppSwitch SDK supports three countries, which corresponds to respective versions of the MobilePay app, and each app has a distinct url scheme:  
+The AppSwitch SDK supports two countries, which corresponds to respective versions of the MobilePay app, and each app has a distinct url scheme:  
 
 MobilePay Denmark: **mobilepay://**  
 
@@ -9,7 +9,7 @@ MobilePay Finland: **mobilepayfi://**
 
 
 ####1. Enable AppSwitch
-Open your info.plist find "URL types" entry and add a "URL Identifier" entry with a value matching your bundle identifier fx. "com.trifork.MobilePayFruitShop".
+Open your info.plist find "URL types" entry and add a "URL Identifier" entry with a value matching your bundle identifier "com.trifork.MobilePayFruitShop".
 
 Then add a "URL Schemes" Item with a name matching your app. In this example we use "fruitshop", and you should not add this to your production app - this is just an example! This is the part that enables opening your app from an url.
  
@@ -85,8 +85,8 @@ To start the payment flow you call the following method
     //No need to start a payment if one or more parameters are missing
     if (payment && (payment.orderId.length > 0) && (payment.productPrice >= 0)) {
         
-        [[MobilePayManager sharedInstance]beginMobilePaymentWithPayment:payment error:^(NSError * _Nonnull error) {
-            
+        [[MobilePayManager sharedInstance]beginMobilePaymentWithPayment:payment error:^(MobilePayErrorPayment * _Nullable mobilePayErrorPayment) {
+            NSError *error = mobilePayErrorPayment.error;
             UIAlertView *alert = [[UIAlertView alloc] initWithTitle:error.localizedDescription
                                                             message:[NSString stringWithFormat:@"reason: %@, suggestion: %@",error.localizedFailureReason, error.localizedRecoverySuggestion]
                                                            delegate:self
@@ -136,11 +136,12 @@ Open AppDelegate.m and add the following code
     [[MobilePayManager sharedInstance]handleMobilePayPaymentWithUrl:url success:^(MobilePaySuccessfulPayment * _Nullable mobilePaySuccessfulPayment) {
         NSString *orderId = mobilePaySuccessfulPayment.orderId;
         NSString *transactionId = mobilePaySuccessfulPayment.transactionId;
-        NSString *amountWithdrawnFromCard = [NSString stringWithFormat:@"%f",mobilePaySuccessfulPayment.amountWithdrawnFromCard];
+        NSDecimalNumber *amountWithDrawnFromCard = mobilePaySuccessfulPayment.amountWithdrawnFromCard;
         NSLog(@"MobilePay purchase succeeded: Your have now paid for order with id '%@' and MobilePay transaction id '%@' and the amount withdrawn from the card is: '%@'", orderId, transactionId,amountWithdrawnFromCard);
         [ViewHelper showAlertWithTitle:@"MobilePay Succeeded" message:[NSString stringWithFormat:@"You have now paid with MobilePay. Your MobilePay transactionId is '%@'", transactionId]];
         
-    } error:^(NSError * _Nonnull error) {
+    } error:^(MobilePayErrorPayment * __nullable mobilePayErrorPayment) {
+        NSError *error = mobilePayErrorPayment.error;
         NSDictionary *dict = error.userInfo;
         NSString *errorMessage = [dict valueForKey:NSLocalizedFailureReasonErrorKey];
         NSLog(@"MobilePay purchase failed:  Error code '%li' and message '%@'",(long)error.code,errorMessage);
@@ -174,28 +175,24 @@ See the MobilePayManager.h file for the defaults of each property
 ####IsMobilePayInstalled
 This is the ONLY method that can called before the setupWithMerchantId:, and it checks if AppStore version of MobilePay is installed on the device.  
 
-Currently there is a version of the MobilePay app in three countries, and therefore three URL schemes:  
+Currently there is a version of the MobilePay app in two countries, and therefore two URL schemes:  
 
 Denmark: mobilepay://  
-
-Norway: mobilepayno://  
 
 Finland: mobilepayfi://  
 
 ```objective-c 
 if ([[MobilePayManager sharedInstance]isMobilePayInstalled:MobilePayCountry_Denmark]) {
-     [[MobilePayManager sharedInstance] setupWithMerchantId:@"APPDK0000000000" merchantUrlScheme:@"fruitshop" timeoutSeconds:60 returnSeconds:3 captureType:MobilePayCaptureType_Capture country:MobilePayCountry_Denmark];
+     [[MobilePayManager sharedInstance] setupWithMerchantId:@"APPDK0000000000" merchantUrlScheme:@"fruitshop" timeoutSeconds:60 returnSeconds:3 captureType:MobilePayCaptureType_Reserve country:MobilePayCountry_Denmark];
 }
 ```
     
-####Reserve/Capture/Partial Capture
-Capture: Money is withdrawn immediately.  
-
+####Reserve/Partial Capture
 Reserve: A reservation of the amount is made.  
 
 Partial Reservation: A approximated amount is reserved. And a amount smaller than the reserved amount is withdrawn.  
 
-Default is Capture.  
+Default is Reserve.  
 
 
 ```objective-c
@@ -208,13 +205,4 @@ This is just an example, but our recommendation is to set it set it high in case
 
 ```objective-c
 [[MobilePayManager sharedInstance]setTimeoutSeconds:90];
-```
-   
-####ReturnSeconds
-Seconds spend on the MobilePay receipt screen before returning to the merchant app - Default is 1 second.  
-
-This is just an example, but our recommendation is to set Return Seconds low.  
-
-```objective-c
-[[MobilePayManager sharedInstance]setReturnSeconds:2];
 ```
