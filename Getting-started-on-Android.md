@@ -20,7 +20,7 @@ Keep in mind that each time you call _init()_ it resets all parameters to their 
 ```java
 MobilePay.getInstance().init("APPDK0000000000", Country.DENMARK);
 ```
-**NOTE:** The MerchantId "APPDK0000000000" can be used for testing purposes, and will not withdraw any money when completing a transaction through MobilePay. It should be replaced with your own MerchantId in a production environment. If you are targeting MobilePay NO through the SDK use "APPNO0000000000", and if you want to switch to MobilePay FI please use "APPFI0000000000".
+**NOTE:** The MerchantId "APPDK0000000000" can be used for testing purposes, and will not withdraw any money when completing a transaction through MobilePay. It should be replaced with your own MerchantId in a production environment. If you want to switch to MobilePay FI please use "APPFI0000000000".
 
 #### 3. Create your first payment
 To start a payment, first check if the MobilePay app is installed using `isMobilePayInstalled`. If MobilePay is pressent, create a payment Intent with the `createPaymentIntent` method and start an AppSwitch to MobilePay using Androids `startActivityForResult`. Supply it with the created Intent and a request code of your choice.
@@ -70,7 +70,7 @@ public void onActivityResult(int requestCode, int resultCode, Intent data) {
         // The payment failed - show an appropriate error message to the user. Consult the MobilePay class documentation for possible error codes.
       }
       @Override
-      public void onCancel() {
+      public void onCancel(String orderId) {
         // The payment was cancelled.
       }
     });
