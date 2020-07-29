@@ -1,4 +1,4 @@
-When making a payment through the AppSwitch SDK three different types of payments can be selected. This page will describe each of them and how they differ.
+When making a payment through the AppSwitch SDK two different types of payments can be selected. This page will describe each of them and how they differ.
 
 ### Reserve
 When doing a Reserve, the actual capture of the money is not performed by the SDK. It is therefore up to the merchant to capture the money later. This can be done through a separate backend calling specific services at MobilePay. In this scenario _getAmountWithdrawnFromCard_ will hold the amount reserved on the card. This will be the same amount as was requested for reservation.
