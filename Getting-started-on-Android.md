@@ -35,7 +35,7 @@ boolean isMobilePayInstalled = MobilePay.getInstance().isMobilePayInstalled(getA
 if (isMobilePayInstalled) {
     // MobilePay is present on the system. Create a Payment object.
     Payment payment = new Payment();
-    payment.setProductPrice(new BigDecimal(10.0));
+    payment.setProductPrice(BigDecimal.valueOf(10.0));
     payment.setOrderId("86715c57-8840-4a6f-af5f-07ee89107ece");
 
     // Create a payment Intent using the Payment object from above.
