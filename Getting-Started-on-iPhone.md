@@ -161,7 +161,7 @@ Open AppDelegate.m and add the following code
 }
 
 ```
-You have now implemented a full MobilePay payment flow, congrats!
+You can now move on to to the API implementation https://github.com/MobilePayDev/MobilePay-AppSwitch-API
 
 
 ***
