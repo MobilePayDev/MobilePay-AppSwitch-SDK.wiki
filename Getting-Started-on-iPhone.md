@@ -161,7 +161,7 @@ Open AppDelegate.m and add the following code
 }
 
 ```
-You can now move on to to the API implementation https://github.com/MobilePayDev/MobilePay-AppSwitch-API
+You can now move on to the API implementation https://github.com/MobilePayDev/MobilePay-AppSwitch-API
 
 
 ***
